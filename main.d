@@ -1,7 +1,6 @@
-
 import std.c.stdio;
 import std.c.stdlib;
-import std.c.time;
+//import std.c.time;
 
 const int LONG_TIME=4000;
 
@@ -11,7 +10,7 @@ int q;
 
 int main(/*char[][] args*/)
 {
-	int startime, endtime;
+//	int startime, endtime;
 	int i;
 	q = 15;
 //	if (args.length == 2) {
@@ -40,11 +39,11 @@ int main(/*char[][] args*/)
 
 	/* compute pi */
 
-	std.c.time.time(&startime);
+//	std.c.time.time(&startime);
 	arctan(2);
 	arctan(3);
 	mul4();
-	std.c.time.time(&endtime);
+//	std.c.time.time(&endtime);
 
 	// Return to the number of digits we want to display
 	q--;
@@ -55,7 +54,7 @@ int main(/*char[][] args*/)
 	for (i = 1; i <= q; i++)
 	printf("%d",cast(int)(p[i]));
 	printf("\n");
-	printf("%ld seconds to compute pi with a precision of %d digits.\n",endtime-startime,q);
+//	printf("%ld seconds to compute pi with a precision of %d digits.\n",endtime-startime,q);
 
 	return 0;
 }
@@ -167,6 +166,3 @@ int tiszero()
 			return false;
 	return true;
 }
-
-
-
