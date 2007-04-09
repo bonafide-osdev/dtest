@@ -1,4 +1,4 @@
-import core.stdc.stdio : debug_printf;
+import core.stdc.stdio : printf;
 import core.sys.bfos.os : set_description;
 import os.ipc;
 
@@ -21,25 +21,25 @@ IPC find_auth()
 int main()
 {
     set_description("D-Test");
-    debug_printf("IM D, nice to meet you\n");
+    printf("IM D, nice to meet you\n");
 
-    debug_printf("Testing array allocation\n");
+    printf("Testing array allocation\n");
     int[] test1;
-    debug_printf("That works, lets try something more interesting\n");
+    printf("That works, lets try something more interesting\n");
     test1.length = test1.length + 1;
-    debug_printf(".... and now\n");
+    printf(".... and now\n");
     int[string] test2;
     test2["Scott"] = 123;
     if (test1.length != 1 || test1[0] != 0 || test2["Scott"] != 123)
     {
-        debug_printf("D FAILED\n");
+        printf("D FAILED\n");
         return 1;
     }
-    debug_printf("Im happy\n");
+    printf("Im happy\n");
 
     // Say something that auth doesn't understand
     auth_packet ap = { type: 0x13511351 };
     if (!find_auth().send((&ap)[0 .. 1]))
-        debug_printf("D-Test: Couldn't talk to auth\n");
+        printf("D-Test: Couldn't talk to auth\n");
     return 0;
 }
