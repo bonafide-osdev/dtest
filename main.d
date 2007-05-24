@@ -9,6 +9,28 @@ struct auth_packet
     ushort data_length;
 }
 
+/// Something to put in an array
+class tester
+{
+    private int a, b;
+
+    this(int a, int b)
+    {
+        this.a = a;
+        this.b = b;
+    }
+
+    int getA() const
+    {
+        return a;
+    }
+
+    int getB() const
+    {
+        return b;
+    }
+}
+
 /// auth's the first to say something (it's what loader told it about us)
 IPC find_auth()
 {
@@ -35,7 +57,18 @@ int main()
         printf("D FAILED\n");
         return 1;
     }
-    printf("Im happy\n");
+    printf("Im happy (or not so)\n");
+
+    // An array of classes, which starts empty
+    tester[string] test;
+    if (!("a" in test))
+        test["a"] = new tester(1, 2);
+    if (test.length != 1 || test["a"].getA() != 1 || test["a"].getB() != 2 || "b" in test)
+    {
+        printf("D FAILED\n");
+        return 1;
+    }
+    printf("Now i'm happy\n");
 
     // Say something that auth doesn't understand
     auth_packet ap = { type: 0x13511351 };
