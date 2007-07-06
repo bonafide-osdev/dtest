@@ -6,7 +6,7 @@ import os.ipc;
 struct auth_packet
 {
     uint type;
-    ushort data_length;
+    uint data_length;
 }
 
 /// Something to put in an array
@@ -36,7 +36,11 @@ IPC find_auth()
 {
     ubyte[128] message;
     cap_id from;
-    new IPCListener().recv(from, message);
+    auto listener = new IPCListener;
+    while (listener.recv(from, message) == 0)
+    {
+        // (NPM's doesn't wait yet)
+    }
     return new IPC(from);
 }
 
